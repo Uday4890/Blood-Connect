@@ -1,0 +1,69 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom styles for blood bank application */
+.blood-bank-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.blood-bank-main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .blood-bank-main {
+    padding: 10px;
+  }
+}
+
+/* Card styling */
+.blood-bank-card {
+  margin-bottom: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Button styling */
+.blood-bank-btn {
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+/* Form styling */
+.blood-bank-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Table styling */
+.blood-bank-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Alert styling */
+.blood-bank-alert {
+  margin-bottom: 16px;
+}
+
+/* Map container */
+.blood-bank-map {
+  height: 400px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}

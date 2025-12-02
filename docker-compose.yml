@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # MongoDB for user data
+  mongodb:
+    image: mongo:5.0
+    container_name: bloodbank_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - bloodbank_network
+
+  # PostgreSQL for inventory data
+  postgres:
+    image: postgres:14
+    container_name: bloodbank_postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: bloodbank
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - bloodbank_network
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: bloodbank_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - bloodbank_network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bloodbank_backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/bloodbank
+      - DB_NAME=bloodbank
+      - JWT_SECRET=your_jwt_secret_key_here
+      - REDIS_URL=redis://redis:6379
+      - PG_HOST=postgres
+      - PG_USER=postgres
+      - PG_PASSWORD=postgres123
+      - PG_DATABASE=bloodbank
+    depends_on:
+      - mongodb
+      - postgres
+      - redis
+    networks:
+      - bloodbank_network
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: bloodbank_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000
+    depends_on:
+      - backend
+    networks:
+      - bloodbank_network
+
+volumes:
+  mongodb_data:
+  postgres_data:
+
+networks:
+  bloodbank_network:
+    driver: bridge
